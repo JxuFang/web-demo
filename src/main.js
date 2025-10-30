@@ -1,30 +1,13 @@
-import "./style.css"
+import "./style.css";
+import { addTodoFromInput } from "./module/todolist.js";
 
-const addButton = document.querySelector("#addItem")
-const todoList = document.querySelector("#todoList")
-const inputContent = document.querySelector("#todo")
-addButton.addEventListener("click", () => {
-  
-  if (inputContent.value !== undefined && inputContent.value.trim().length !== 0) {
-    const todoItem = document.createElement("div")
-    const li = document.createElement("li")
-    const deleteButton = document.createElement("button")
+const addButton = document.querySelector("#addItem");
+const todoList = document.querySelector("#todoList");
+const input = document.querySelector("#todo");
 
-    li.textContent = inputContent.value.trim()
-    deleteButton.textContent = '删除'
-    deleteButton.className = "todo-item"
-
-    deleteButton.addEventListener("click", () => {
-      todoList.removeChild(todoItem)
-    })
-
-  
-    li.appendChild(deleteButton)
-    todoItem.appendChild(li)
-    todoList.appendChild(todoItem)
-
-    inputContent.value = ''
+addButton.addEventListener("click", () => addTodoFromInput(input, todoList));
+input.addEventListener("keydown", (element) => {
+  if (element.key === "Enter") {
+    addTodoFromInput(input, todoList)
   }
-  
-})
-
+});

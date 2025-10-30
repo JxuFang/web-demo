@@ -1,16 +1,7 @@
-.todo-item {
-  margin: 5px 0;
-}
-
-.todo-item li {
-  display: flex;          /* 让 li 变成 flex 容器 */
-  justify-content: space-between;  /* 内容和按钮分散对齐 */
-  align-items: center;    /* 垂直居中对齐 */
-  margin: 0;
-  padding: 5px 0;
-}
-
-.todo-item button {
+.todo-item-del-btn {
   margin-left: 10px;
-  padding: 2px 8px;
+}
+
+.todo-item-li {
+  margin-bottom: 5px;
 }
